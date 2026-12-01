@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://d0kfpwg7f6doy"]
+
+[ext_resource type="FontFile" uid="uid://d33m8u5hecgv3" path="res://Super Kidboys.ttf" id="1_8wiqx"]
+[ext_resource type="Script" uid="uid://bu018m228w1dy" path="res://vitoria.gd" id="1_14ec6"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_qturf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4t6hg"]
+font = ExtResource("1_8wiqx")
+font_size = 52
+outline_size = 25
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7a2f"]
+bg_color = Color(0.7416351, 0.48809034, 0, 0.3882353)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hu44a"]
+bg_color = Color(0.7411765, 0.4862745, 0, 0.3882353)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="Node" type="Node" unique_id=2046664437]
+script = ExtResource("1_14ec6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=248197934]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(568, 303.5)
+scale = Vector2(1212, 749)
+texture = SubResource("CanvasTexture_qturf")
+
+[node name="Label" type="Label" parent="." unique_id=84696482]
+offset_left = 1.0
+offset_top = 9.0
+offset_right = 1153.0
+offset_bottom = 324.0
+text = "Você conseguiu procrastinar tudo que pode!
+Pouca produtividade, muita dopamina!"
+label_settings = SubResource("LabelSettings_4t6hg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Label" unique_id=1257691771]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 300.0
+offset_top = 349.5
+offset_right = 539.0
+offset_bottom = 450.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 18
+theme_override_fonts/font = ExtResource("1_8wiqx")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxFlat_h7a2f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hu44a")
+text = "voltar ao menu"
+
+[node name="Label2" type="Label" parent="." unique_id=1151167523]
+offset_left = 2.0
+offset_top = 244.0
+offset_right = 1154.0
+offset_bottom = 559.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("1_8wiqx")
+theme_override_font_sizes/font_size = 27
+text = "Arte: Tiago Milagres
+Direção: Tiago Milagres
+Código: Tiago Milagres
+Fundo: Senhora de Oliveira/MG
+SFX: myinstants.com
+BGM: Sultans of Swing 8-bit
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_down" from="Label/Button" to="." method="_on_button_button_down"]
+[connection signal="pressed" from="Label/Button" to="." method="_on_button_pressed"]

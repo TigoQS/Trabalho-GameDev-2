@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dgn6esghuklsi"]
+
+[ext_resource type="AudioStream" uid="uid://cqhdun61qgt3d" path="res://Dire Straits - Sultans of swing 8-bit - Omnigrad.mp3" id="1_u4ygf"]
+
+[node name="Musica" type="AudioStreamPlayer" unique_id=1941888445]
+stream = ExtResource("1_u4ygf")
+autoplay = true

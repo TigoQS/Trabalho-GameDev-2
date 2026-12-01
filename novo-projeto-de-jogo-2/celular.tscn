@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bfqrq226berml"]
+
+[ext_resource type="Texture2D" uid="uid://ben305311qs2k" path="res://pixil-frame-0 (2).png" id="1_r20ef"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kf44u"]
+size = Vector2(13, 25)
+
+[node name="Celular" type="Area2D" unique_id=1139941785]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=636351730]
+texture_filter = 1
+texture = ExtResource("1_r20ef")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1741246499]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_kf44u")

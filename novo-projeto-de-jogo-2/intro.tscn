@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://drxn2k1kjmkyj"]
+
+[ext_resource type="Script" uid="uid://dgwgjmmsqq4rr" path="res://intro.gd" id="1_ayt76"]
+[ext_resource type="FontFile" uid="uid://d33m8u5hecgv3" path="res://Super Kidboys.ttf" id="1_s2ta7"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_kf44u"]
+
+[node name="Node" type="Node" unique_id=1873861166]
+script = ExtResource("1_ayt76")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=514520778]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(650.99994, 318.5)
+scale = Vector2(1459.9999, 847)
+texture = SubResource("CanvasTexture_kf44u")
+
+[node name="Label" type="Label" parent="." unique_id=1780727983]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -241.0
+offset_top = -143.5
+offset_right = 241.0
+offset_bottom = 143.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("1_s2ta7")
+theme_override_font_sizes/font_size = 115
+text = "TIAGO
+MILAGRES"
+horizontal_alignment = 1
+vertical_alignment = 1

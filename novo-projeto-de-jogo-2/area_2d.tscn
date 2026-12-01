@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://uc7fsdvwofe2"]
+
+[ext_resource type="Texture2D" uid="uid://bkiv0i203aj1r" path="res://pixil-frame-1.png" id="1_5rgpn"]
+[ext_resource type="Script" uid="uid://cph8aw36biavb" path="res://area_2d.gd" id="1_c0nl8"]
+[ext_resource type="Texture2D" uid="uid://3d4gl365nnsj" path="res://pixil-frame-2.png" id="2_c0nl8"]
+[ext_resource type="Texture2D" uid="uid://d1ryw3ywvy27x" path="res://pixil-frame-0.png" id="3_1dtnr"]
+[ext_resource type="Texture2D" uid="uid://dyj0edllsn2q5" path="res://pixil-frame-0 (8).png" id="5_1dtnr"]
+[ext_resource type="FontFile" uid="uid://d33m8u5hecgv3" path="res://Super Kidboys.ttf" id="6_c33a7"]
+[ext_resource type="AudioStream" uid="uid://cj1dk2s0r6ja7" path="res://subway-surfers-coin-collect.mp3" id="7_l08u0"]
+[ext_resource type="AudioStream" uid="uid://cvxvfpqaf82fg" path="res://action_jump.mp3" id="8_nrb8d"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i01kk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5rgpn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_c0nl8")
+}],
+"loop": 1,
+"name": &"andando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1dtnr")
+}],
+"loop": 1,
+"name": &"parado",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_1dtnr")
+}],
+"loop": 1,
+"name": &"vitoria",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_23c34"]
+size = Vector2(10, 22)
+
+[node name="Player" type="Area2D" unique_id=1970406152]
+collision_mask = 2
+gravity_space_override = 4
+script = ExtResource("1_c0nl8")
+hspeed = 500.0
+jump = 100.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=871952437]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_i01kk")
+animation = &"vitoria"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=95446882]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_23c34")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2034215764]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=571609507]
+texture_filter = 1
+offset_left = 11.0
+offset_top = 9.0
+offset_right = 51.0
+offset_bottom = 64.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("6_c33a7")
+theme_override_font_sizes/font_size = 44
+
+[node name="celular" type="AudioStreamPlayer" parent="." unique_id=2047907308]
+stream = ExtResource("7_l08u0")
+
+[node name="pulo" type="AudioStreamPlayer" parent="." unique_id=256179794]
+stream = ExtResource("8_nrb8d")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

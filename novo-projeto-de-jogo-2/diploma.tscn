@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dmeyx4bg5yo2k"]
+
+[ext_resource type="Script" uid="uid://d1jbjwldoev2y" path="res://diploma.gd" id="1_3bjjw"]
+[ext_resource type="Texture2D" uid="uid://sfrcxryescrk" path="res://pixil-frame-0 (3).png" id="1_bnx6y"]
+[ext_resource type="AudioStream" uid="uid://bcf2g7ajm22sl" path="res://lego-yoda-death-sound-effect.mp3" id="3_8o61v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kf44u"]
+size = Vector2(6, 30)
+
+[node name="diploma" type="Area2D" unique_id=118967911]
+collision_layer = 0
+script = ExtResource("1_3bjjw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=157381505]
+texture_filter = 1
+texture = ExtResource("1_bnx6y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=571379923]
+shape = SubResource("RectangleShape2D_kf44u")
+
+[node name="morte" type="AudioStreamPlayer" parent="." unique_id=1881956074]
+stream = ExtResource("3_8o61v")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
